@@ -1,0 +1,20 @@
+{
+  "name": "rekabet-karar-mcp",
+  "version": "0.1.0",
+  "description": "ABD (ve ileride AB) rekabet/antitrost kararlarini resmi veritabanlarindan arayan MCP sunucusu. Yargi MCP'nin ABD/AB muadili.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "start": "node server.ts",
+    "start:http": "node server-http.ts",
+    "selftest": "node server.ts --selftest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "express": "^4.22.2",
+    "zod": "^3.23.8"
+  }
+}

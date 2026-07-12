@@ -1,0 +1,21 @@
+# Render Blueprint — rekabet-karar-abd MCP (HTTP)
+# Render'da "New +" > "Blueprint" ile bu depoyu secince otomatik okunur.
+services:
+  - type: web
+    name: rekabet-karar-abd
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start:http
+    healthCheckPath: /
+    envVars:
+      # CourtListener token'i — Render panelinden elle girilecek (koda gomulmez).
+      - key: COURTLISTENER_TOKEN
+        sync: false
+      # MCP ucunu tahmin edilemez yapan gizli yol parcasi — Render otomatik uretir.
+      # Uc adres: https://<servis>.onrender.com/<uretilen-deger>/mcp
+      - key: MCP_PATH_SECRET
+        generateValue: true
+      # Node surumu — .ts dosyalarini dogrudan calistirabilmek icin >=22.6.
+      - key: NODE_VERSION
+        value: 24.16.0
